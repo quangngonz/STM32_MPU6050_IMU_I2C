@@ -30,6 +30,7 @@ typedef struct {
 } IMU_Data;
 
 /* Exported constants --------------------------------------------------------*/
+#define MPU6050_ADDR (0x68 << 1) // 1101000 shifted left
 
 /* Exported variables --------------------------------------------------------*/
 
