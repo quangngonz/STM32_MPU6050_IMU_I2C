@@ -25,6 +25,8 @@
 /* USER CODE BEGIN Includes */
 #include "led_task.h"
 #include "imu_sensor.h"
+#include "stm32f1xx_hal_gpio.h"
+#include "stm32f1xx_hal_i2c.h"
 #include <stdint.h>
 /* USER CODE END Includes */
 
@@ -97,7 +99,9 @@ int main(void)
   /* Initialize IMU sensor (includes i2c initialization) */
   if (IMU_Sensor_Init())
   {
-    i2c1_initialized = 1;
+    HAL_GPIO_WritePin(LED_PIN_GPIO_Port, LED_PIN_Pin, GPIO_PIN_SET);
+  } else {
+    HAL_GPIO_WritePin(LED_PIN_GPIO_Port, LED_PIN_Pin, GPIO_PIN_RESET);
   }
 
   /* USER CODE END 2 */
@@ -107,7 +111,7 @@ int main(void)
   while (1)
   {
     /* USER CODE BEGIN 3 */
-    LED_Task_Process();
+    // LED_Task_Process();
     /* USER CODE END 3 */
   }
   /* USER CODE END WHILE */

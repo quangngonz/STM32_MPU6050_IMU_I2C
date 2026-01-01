@@ -31,7 +31,7 @@
 int IMU_Sensor_Init(void)
 {
     /* Initialize i2c1 */
-    if (HAL_I2C_Init(&hi2c1) == HAL_OK)
+    if (HAL_I2C_IsDeviceReady(&hi2c1, (1101000 << 1) + 0, 1, 100) == HAL_OK)
     {
         return 1;
     }
