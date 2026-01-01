@@ -100,11 +100,7 @@ int main(void)
     LED_Task_Run();
     /* USER CODE END 3 */
   }
-    /* USER CODE END WHILE */
-
-    /* USER CODE BEGIN 3 */
-    LED_Task_Run();
-  /* USER CODE END 3 */
+  /* USER CODE END WHILE */
 }
 
 /**
