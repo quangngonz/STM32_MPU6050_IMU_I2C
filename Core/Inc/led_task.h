@@ -22,6 +22,7 @@ extern volatile uint32_t inspect_counter;
 
 /* Exported functions prototypes ---------------------------------------------*/
 void LED_Task_Run(void);
+void LED_Task_Process(void);
 
 #ifdef __cplusplus
 }
