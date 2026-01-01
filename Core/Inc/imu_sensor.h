@@ -10,6 +10,7 @@
 #ifndef __IMU_SENSOR_H
 #define __IMU_SENSOR_H
 
+#include <stdint.h>
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -18,12 +19,23 @@ extern "C" {
 #include "main.h"
 
 /* Exported types ------------------------------------------------------------*/
+typedef struct {
+    int16_t accel_x;
+    int16_t accel_y;
+    int16_t accel_z;
+    int16_t gyro_x;
+    int16_t gyro_y;
+    int16_t gyro_z;
+    int16_t temp;
+} IMU_Data;
 
 /* Exported constants --------------------------------------------------------*/
 
 /* Exported variables --------------------------------------------------------*/
 
 /* Exported functions prototypes ---------------------------------------------*/
+int IMU_Sensor_Init(void);
+IMU_Data IMU_Sensor_ReadData();
 
 #ifdef __cplusplus
 }

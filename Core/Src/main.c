@@ -24,6 +24,8 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 #include "led_task.h"
+#include "imu_sensor.h"
+#include <stdint.h>
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -44,6 +46,8 @@
 /* Private variables ---------------------------------------------------------*/
 
 /* USER CODE BEGIN PV */
+
+volatile uint8_t i2c1_initialized = 0;
 
 /* USER CODE END PV */
 
@@ -89,6 +93,12 @@ int main(void)
   MX_GPIO_Init();
   MX_I2C1_Init();
   /* USER CODE BEGIN 2 */
+
+  /* Initialize IMU sensor (includes i2c initialization) */
+  if (IMU_Sensor_Init())
+  {
+    i2c1_initialized = 1;
+  }
 
   /* USER CODE END 2 */
 
