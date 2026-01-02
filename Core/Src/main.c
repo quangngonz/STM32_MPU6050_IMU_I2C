@@ -51,6 +51,7 @@
 
 volatile uint8_t i2c1_initialized = 0;
 volatile IMU_Data current_imu_data;
+volatile IMU_Angles current_imu_angles;
 
 /* USER CODE END PV */
 
@@ -105,6 +106,11 @@ int main(void)
     HAL_GPIO_WritePin(LED_PIN_GPIO_Port, LED_PIN_Pin, GPIO_PIN_RESET);
   }
 
+  /* Calibrate gyroscope */
+  // TODO: FIX this calibration
+  HAL_Delay(500);  // Wait for sensor to stabilize
+  IMU_Sensor_Calibrate();  // Takes ~5 second
+
   /* Flash 3 times to signal moving to next state*/
   for (int i = 0; i < 3; i++) {
     HAL_GPIO_WritePin(LED_PIN_GPIO_Port, LED_PIN_Pin, GPIO_PIN_SET);
@@ -120,22 +126,16 @@ int main(void)
   while (1)
   {
     /* USER CODE BEGIN 3 */
-    // LED_Task_Process();
+    // Update IMU angles using complementary filter
+
     current_imu_data = IMU_Sensor_ReadData();
+
+    IMU_Sensor_UpdateAngles();
+    current_imu_angles.roll = IMU_Sensor_GetRoll();
+    current_imu_angles.pitch = IMU_Sensor_GetPitch();
     
-    // Check if reading was successful (all zeros indicates error)
-    if (current_imu_data.accel_x == 0 && current_imu_data.accel_y == 0 && 
-        current_imu_data.accel_z == 0 && current_imu_data.gyro_x == 0 && 
-        current_imu_data.gyro_y == 0 && current_imu_data.gyro_z == 0)
-    {
-      // Error: flash LED
-      HAL_GPIO_TogglePin(LED_PIN_GPIO_Port, LED_PIN_Pin);
-    }
-    else
-    {
-      // Success: keep LED solid ON
-      HAL_GPIO_WritePin(LED_PIN_GPIO_Port, LED_PIN_Pin, GPIO_PIN_SET);
-    }
+    // Keep LED solid ON during operation
+    HAL_GPIO_WritePin(LED_PIN_GPIO_Port, LED_PIN_Pin, GPIO_PIN_SET);
     
     HAL_Delay(100); 
     /* USER CODE END 3 */

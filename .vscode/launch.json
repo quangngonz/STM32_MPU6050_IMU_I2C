@@ -13,6 +13,7 @@
       "runToEntryPoint": "main",
       "showDevDebugOutput": "none",
       "servertype": "stlink",
+      "preLaunchTask": "Build with Make",
       "liveWatch": {
         "enabled": true,
         "samplesPerSecond": 4
