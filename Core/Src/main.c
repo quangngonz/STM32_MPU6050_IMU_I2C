@@ -101,9 +101,9 @@ int main(void)
   /* Initialize IMU sensor (includes i2c initialization) */
   if (IMU_Sensor_Init())
   {
-    HAL_GPIO_WritePin(LED_PIN_GPIO_Port, LED_PIN_Pin, GPIO_PIN_SET);
+    LED_ON();
   } else {
-    HAL_GPIO_WritePin(LED_PIN_GPIO_Port, LED_PIN_Pin, GPIO_PIN_RESET);
+    LED_OFF();
   }
 
   /* Calibrate gyroscope */
@@ -112,12 +112,7 @@ int main(void)
   IMU_Sensor_Calibrate();  // Takes ~5 second
 
   /* Flash 3 times to signal moving to next state*/
-  for (int i = 0; i < 3; i++) {
-    HAL_GPIO_WritePin(LED_PIN_GPIO_Port, LED_PIN_Pin, GPIO_PIN_SET);
-    HAL_Delay(200);
-    HAL_GPIO_WritePin(LED_PIN_GPIO_Port, LED_PIN_Pin, GPIO_PIN_RESET);
-    HAL_Delay(200);
-  }
+  LED_Flash(3, 500, 500);
 
   /* USER CODE END 2 */
 

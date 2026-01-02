@@ -21,8 +21,12 @@ extern "C" {
 extern volatile uint32_t inspect_counter;
 
 /* Exported functions prototypes ---------------------------------------------*/
+void LED_ON(void);
+void LED_OFF(void);
 void LED_Task_Run(void);
+
 void LED_Task_Process(void);
+void LED_Flash(uint8_t times, uint16_t on_duration_ms, uint16_t off_duration_ms);
 
 #ifdef __cplusplus
 }
